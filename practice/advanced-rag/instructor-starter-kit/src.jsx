@@ -1,6 +1,7 @@
 ﻿import CrudPanel from './CrudPanel.jsx';
 import React, { useState } from 'react';
 import { createRoot } from 'react-dom/client';
+import './toss.css';
 
 // Turns a fetch outcome into one of: network failure, HTTP response with JSON body, HTTP response without JSON body.
 async function callQuery(question, live, token) {
@@ -269,35 +270,47 @@ function App() {
   }
 
   return (
-    <main style={{ maxWidth: 720, margin: '40px auto', padding: 24, fontFamily: 'system-ui', backgroundColor: '#eff6ff' }}>
+    <main className="app">
+      <header className="brand">
+        <span className="brand-logo" aria-hidden="true">S</span>
+        <span className="brand-name">Safety AI</span>
+      </header>
       <h1>나의 산업안전 AI</h1>
-      <p>교육용 파일럿 · 현장 안전 판단을 대체하지 않습니다.</p>
-      <form onSubmit={ask}>
-        <textarea required maxLength={1000} value={question} onChange={(e) => setQuestion(e.target.value)} style={{ width: '100%' }} />
-        <p>
+      <p className="subtitle">교육용 파일럿 · 현장 안전 판단을 대체하지 않습니다.</p>
+      <form onSubmit={ask} className="card">
+        <textarea required maxLength={1000} value={question} onChange={(e) => setQuestion(e.target.value)}
+                  placeholder="무엇이 궁금하세요? 예) 안전대 착용 전 점검사항" />
+        <div className="ask-options">
           <label>
             <input type="checkbox" checked={live} onChange={(e) => setLive(e.target.checked)} /> LIVE (승인된 환경만)
           </label>
-        </p>
-        {live && <input type="password" placeholder="PoC token" value={token} onChange={(e) => setToken(e.target.value)} />}
-        <button disabled={busy}>{busy ? '실행 중' : '질문'}</button>
+        </div>
+        {live && <p><input type="password" placeholder="PoC token" value={token} onChange={(e) => setToken(e.target.value)} /></p>}
+        <button className="btn-primary" disabled={busy}>{busy ? '실행 중' : '질문'}</button>
       </form>
       {result && (
         <section>
           <p id="status" role="status" data-kind={result.kind} data-http-status={result.status ?? ''}
-             style={{ fontWeight: 600, color: result.ok ? '#14532d' : '#991b1b' }}>
+             className={`pill ${result.ok ? 'ok' : 'err'}`}>
             {statusLine(result)}
             {result.traceId ? ` · trace_id=${result.traceId}` : ''}
           </p>
+          {(result.body?.mode || result.body?.route) && (
+            <div className="meta">
+              {result.body?.mode && <span className="chip">{result.body.mode}</span>}
+              {result.body?.route && <span className="chip">{result.body.route}</span>}
+            </div>
+          )}
+          {typeof result.body?.answer === 'string' && <p className="answer">{result.body.answer}</p>}
           {(result.body?.materials ?? []).filter((m) => m.material === 'synthetic').length > 0 && (
-            <p id="material-notice" role="note" style={{ background: '#fef3c7', padding: '0.5rem', fontWeight: 600 }}>
+            <p id="material-notice" role="note" style={{ background: '#fef3c7', padding: '0.75rem', borderRadius: 12, fontWeight: 600 }}>
               합성 교육 자료를 근거로 한 답변입니다. 실제 법령이나 산업안전 기준이 아닙니다.
               {[...new Set(result.body.materials.filter((m) => m.notice).map((m) => m.notice))].map((n) => (
                 <span key={n} style={{ display: 'block', fontWeight: 400 }}>문서 고지: {n}</span>
               ))}
             </p>
           )}
-          <section aria-label="검색 후보 근거">
+          <section aria-label="검색 후보 근거" className="evidence">
             <h2>검색 후보 근거</h2>
             {Array.isArray(result.body?.sources) && result.body.sources.length > 0 ? (
               <ul>
@@ -308,10 +321,15 @@ function App() {
                 ))}
               </ul>
             ) : (
-              <p>표시할 검색 후보가 없습니다.</p>
+              <p className="empty">표시할 검색 후보가 없습니다.</p>
             )}
           </section>
-          {result.body !== null && <pre id="body" style={{ whiteSpace: 'pre-wrap' }}>{JSON.stringify(result.body, null, 2)}</pre>}
+          {result.body !== null && (
+            <details>
+              <summary>응답 원문(JSON) 보기</summary>
+              <pre id="body" style={{ whiteSpace: 'pre-wrap' }}>{JSON.stringify(result.body, null, 2)}</pre>
+            </details>
+          )}
         </section>
       )}
       <AgentPanel />

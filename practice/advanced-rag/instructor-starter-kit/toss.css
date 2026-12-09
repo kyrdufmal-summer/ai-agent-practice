@@ -1,0 +1,70 @@
+/* Toss-style light theme for the Day 1 UI. Layout/visual only; API contract unchanged. */
+:root {
+  --blue: #3182f6; --blue-dark: #1b64da; --blue-soft: #e8f3ff;
+  --bg: #f2f4f6; --card: #ffffff; --line: #e5e8eb;
+  --text: #191f28; --sub: #4e5968; --muted: #8b95a1;
+  --green: #1b9e5a; --green-soft: #e6f6ee; --red: #e5484d; --red-soft: #fdecec;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text); }
+body {
+  font-family: Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased; letter-spacing: -0.01em;
+}
+.app { max-width: 640px; margin: 0 auto; padding: 32px 20px 64px; }
+.brand { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+.brand-logo {
+  width: 36px; height: 36px; border-radius: 12px; background: var(--blue); color: #fff;
+  display: grid; place-items: center; font-weight: 800; font-size: 18px;
+}
+.brand-name { font-weight: 700; font-size: 15px; color: var(--sub); }
+.app h1 { font-size: 28px; line-height: 1.35; font-weight: 800; margin: 0 0 8px; }
+.subtitle { color: var(--muted); font-size: 14px; margin: 0 0 24px; }
+
+.card, .app > section {
+  background: var(--card) !important; border: none !important; border-radius: 20px !important;
+  padding: 24px !important; margin: 0 0 16px !important; box-shadow: 0 1px 2px rgba(0,0,0,.04);
+}
+.app h2 { font-size: 18px; font-weight: 700; margin: 0 0 12px; }
+.app p { color: var(--sub); line-height: 1.6; }
+
+.app textarea, .app input[type=text], .app input[type=password], .app input:not([type]) {
+  width: 100%; border: 1.5px solid var(--line); border-radius: 14px; padding: 14px 16px;
+  font: inherit; font-size: 16px; color: var(--text); background: #f9fafb; outline: none;
+  transition: border-color .15s, background .15s; resize: vertical;
+}
+.app textarea { min-height: 96px; }
+.app textarea:focus, .app input:focus { border-color: var(--blue); background: #fff; }
+.app input[type=checkbox] { accent-color: var(--blue); width: 18px; height: 18px; vertical-align: -3px; margin-right: 6px; }
+.app label { color: var(--sub); font-size: 14px; }
+
+.app button {
+  border: none; border-radius: 14px; padding: 12px 18px; font: inherit; font-weight: 700; font-size: 15px;
+  background: var(--blue-soft); color: var(--blue); cursor: pointer; transition: background .15s, transform .05s;
+}
+.app button:hover:not(:disabled) { background: #d6e8ff; }
+.app button:active:not(:disabled) { transform: scale(.98); }
+.app button:disabled { opacity: .45; cursor: default; }
+.app .btn-primary { width: 100%; padding: 16px; font-size: 17px; background: var(--blue); color: #fff; }
+.app .btn-primary:hover:not(:disabled) { background: var(--blue-dark); }
+.ask-options { display: flex; align-items: center; gap: 12px; margin: 12px 0 16px; }
+
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; }
+.pill.ok { background: var(--green-soft); color: var(--green) !important; }
+.pill.err { background: var(--red-soft); color: var(--red) !important; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
+.chip { background: #f2f4f6; color: var(--sub); border-radius: 8px; padding: 4px 10px; font-size: 13px; font-weight: 600; }
+.answer { font-size: 17px; line-height: 1.7; color: var(--text) !important; white-space: pre-wrap; margin: 0 0 20px; }
+
+.evidence h2 { font-size: 15px; color: var(--sub); }
+.evidence ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.evidence li { background: #f9fafb; border-radius: 12px; padding: 12px 14px; font-size: 14px; color: var(--text); }
+.evidence .empty { background: #f9fafb; border-radius: 12px; padding: 14px; font-size: 14px; color: var(--muted); margin: 0; }
+
+.app details { margin-top: 16px; }
+.app summary { cursor: pointer; color: var(--muted); font-size: 13px; font-weight: 600; }
+.app pre {
+  background: #f9fafb !important; border-radius: 12px; padding: 14px; font-size: 12px; color: var(--sub);
+  overflow-x: auto; white-space: pre-wrap;
+}
+.app hr { border: none; border-top: 1px solid var(--line); }
